@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วันพระ ๒๕๗๐ · เส้นแสงแห่งข้างขึ้นข้างแรม</title>
+<meta name="description" content="ปฏิทินวันพระและวันสำคัญทางพุทธศาสนา พ.ศ. 2570">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e0904'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23e7bd64'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--stage:#0e0904;--hi:#f7e6c4;--gold:#e7bd64;--deep:#a56e36;--text:#f5f4f7;--muted:rgba(245,244,247,.82);--card:#151210;--line:rgba(231,189,100,.18);
+--serif:"Noto Serif Thai","Leelawadee UI",serif;--sans:"IBM Plex Sans Thai","Leelawadee UI",Tahoma,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--stage);color:var(--text);font:16px/1.65 var(--sans);overflow-x:clip}
+a{color:inherit}
+.logo,header.nav nav a{white-space:nowrap}
+a:focus-visible,button:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+header.nav{position:fixed;inset:0 0 auto 0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4.6vw,72px);background:linear-gradient(rgba(14,9,4,.92),rgba(14,9,4,0))}
+.logo{display:flex;align-items:center;gap:10px;font:500 19px var(--serif);text-decoration:none;min-height:44px}
+.moon{width:22px;height:22px;border-radius:50%;box-shadow:inset -8px 3px 0 0 var(--gold)}
+header.nav nav{display:flex;gap:8px}
+header.nav nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-size:15px;font-weight:500;border-radius:99px}
+header.nav nav a:hover{background:rgba(40,36,32,.9)}
+#film{position:relative;height:300svh}
+#stage{position:sticky;top:0;height:100svh;overflow:hidden}
+canvas#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene{position:absolute;opacity:0;visibility:hidden;width:min(600px,calc(100% - 44px));text-shadow:0 2px 18px #0e0904,0 0 40px #0e0904}
+.scene::before{content:"";position:absolute;inset:-60px -70px;z-index:-1;background:radial-gradient(closest-side,rgba(14,9,4,.86),rgba(14,9,4,.6) 60%,rgba(14,9,4,0));pointer-events:none}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--gold);margin-bottom:12px}
+.eyebrow::before{content:"";width:14px;height:14px;border:2px solid var(--gold);border-radius:50%}
+h1,h2.big{font-family:var(--serif);font-weight:400;line-height:1.35;text-wrap:balance}
+h1{font-size:clamp(40px,min(6vw,9.5vh),86px)}
+h2.big{font-size:clamp(32px,min(4.2vw,7vh),60px)}
+.scene p.lead{color:var(--muted);font-size:clamp(16px,1.3vw,19px);max-width:30em;margin-top:14px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;border:0;font:600 15px var(--sans);text-decoration:none;text-shadow:none;cursor:pointer;background:rgba(40,36,32,.9);color:var(--text)}
+.btn.light{background:#fff;color:#1a1208}
+.btn.light::before{content:"";width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,var(--hi),var(--deep))}
+#sA{left:clamp(22px,5vw,72px);top:50%;transform:translateY(-50%)}
+#sB{left:clamp(22px,5vw,72px);top:36%}
+#sC{left:clamp(22px,5vw,72px);bottom:8vh}
+#sD{left:50%;bottom:7vh;margin-left:max(-300px,calc(22px - 50vw));text-align:center}
+#sD .eyebrow{justify-content:center}
+#sD p.lead{margin-inline:auto}
+#sE{right:clamp(22px,5vw,72px);bottom:8vh;text-align:right}
+#sE .eyebrow{justify-content:flex-end}
+#sE p.lead{margin-left:auto}
+#dashwrap{position:absolute;inset:76px 16px 16px;display:flex;align-items:center;justify-content:center;perspective:1400px;pointer-events:none}
+#dash{width:min(1100px,100%);max-height:100%;background:rgba(21,18,16,.95);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,2.2vh,26px);opacity:0;visibility:hidden;transform-origin:top center;pointer-events:auto;display:grid;gap:clamp(8px,1.4vh,14px)}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(110deg,#3a2710,#1f1710);border-radius:12px;padding:clamp(10px,1.8vh,20px) 20px}
+.next .date{font:500 clamp(24px,4.2vh,40px)/1.4 var(--serif);color:var(--hi)}
+.next small,.kpi small{color:var(--muted);display:block;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi,.imp li{background:#1d1915;border-radius:12px;padding:clamp(6px,1.4vh,14px) 14px;list-style:none}
+.kpi b{font:500 clamp(22px,3.6vh,32px)/1.35 var(--serif);color:var(--gold)}
+.imp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.imp li strong{display:block;font-weight:600;font-size:15px}
+.imp li span{font-size:13px;color:var(--muted)}
+main{position:relative;background:var(--stage);padding:64px clamp(16px,4.6vw,72px) 40px}
+.wrap{max-width:1100px;margin:0 auto}
+#calendar,#sources{scroll-margin-top:72px}
+#pansa{margin-bottom:56px}
+.pansaLead{color:var(--muted);margin:8px 0 16px}
+.pansaList{display:grid!important}
+.monthbar{position:sticky;top:68px;z-index:3;background:rgba(14,9,4,.96);border-block:1px solid var(--line);padding:8px 0;margin-bottom:14px}
+.monthbar.stuck{box-shadow:0 -68px 0 0 var(--stage)}
+#seeing{font:500 18px var(--serif);color:var(--gold);margin-bottom:6px}
+#chips{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+#chips button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:500 14px var(--sans);cursor:pointer;transition:background-color .25s,color .25s}
+#chips button[aria-current]{background:var(--gold);color:#1a1208;font-weight:600}
+#chips button:disabled{opacity:.3;cursor:default}
+@media (max-width:820px){#chips{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.now{display:inline-block;margin-left:8px;font:600 13px var(--sans);background:var(--gold);color:#1a1208;border-radius:99px;padding:1px 10px;vertical-align:middle}
+.month li.pansa{box-shadow:inset 3px 0 0 var(--deep)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.filters button[aria-pressed="true"]{background:var(--gold);color:#1a1208}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.month{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.month h3{font:500 22px var(--serif);color:var(--gold);margin-bottom:6px}
+.month li{list-style:none;display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;padding:10px 0;border-top:1px solid rgba(255,255,255,.07)}
+.month .num{font:500 24px/1.4 var(--serif);text-align:center}
+.ph{font-size:14px;color:var(--muted)}
+.phase{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;border:1px solid var(--gold)}
+.tag{display:block;color:var(--hi);font-weight:600;font-size:14px}
+li.special .num{color:var(--gold)}
+li.past{opacity:.45}
+li.upcoming{background:rgba(231,189,100,.13);border-radius:10px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:24px;color:var(--muted);font-size:14px}
+footer h2{font:500 20px var(--serif);color:var(--text);margin:16px 0 6px}
+footer ul{padding-left:20px}
+footer .links{display:flex;flex-wrap:wrap;gap:4px 18px;padding:0;list-style:none}
+footer .links a{display:inline-flex;min-height:44px;align-items:center}
+@media (max-width:820px),(max-aspect-ratio:1/1){
+ #sA,#sB,#sC,#sD,#sE{left:22px;right:22px;top:auto;bottom:6vh;width:auto;margin:0;transform:none;text-align:left}
+ #sD .eyebrow,#sE .eyebrow{justify-content:flex-start}#sD p.lead,#sE p.lead{margin-inline:0}
+ header.nav{padding-inline:12px}header.nav nav{gap:0}header.nav nav a{padding:0 7px;font-size:13px}.logo{font-size:16px}
+ #dashwrap{inset:68px 10px 10px}
+ .kpis,.imp{grid-template-columns:repeat(2,1fr)}
+ .kpi,.imp li{padding:5px 10px;line-height:1.45}
+ .next .btn{display:none}
+}
+@media (max-height:620px){.imp{display:none}}
+.btn,header.nav nav a{transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .25s,color .25s,box-shadow .25s}
+.btn:active,header.nav nav a:active{transform:scale(.95);transition-duration:.08s}
+@media (hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.45)}.btn:active{transform:scale(.95)}.month li{transition:background-color .25s}.month li:hover{background:rgba(231,189,100,.08)}}
+.month.wait{opacity:0;translate:0 28px}
+.month{transition:opacity .6s ease,translate .6s cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+@media (prefers-reduced-motion:reduce){.btn,.month,header.nav nav a{transition:none}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#"><span class="moon" aria-hidden="true"></span>วันพระ ๒๕๗๐</a>
+  <nav aria-label="เมนูหลัก"><a href="#pansa">เข้าพรรษา</a><a href="#calendar">ปฏิทิน</a><a href="#sources">ที่มาข้อมูล</a></nav>
+</header>
+
+<section id="film">
+ <div id="stage">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="scene" id="sA">
+    <p class="eyebrow">ปฏิทินพุทธศาสนา พ.ศ. 2570</p>
+    <h1>วันพระ<br>ตลอดทั้งปี</h1>
+    <p class="lead">ดูวันพระ ข้างขึ้นข้างแรม และวันสำคัญ เพื่อเตรียมใส่บาตร ฟังธรรม และรักษาศีลได้ทันวัน</p>
+    <div class="btns"><a class="btn light" href="#calendar">ดูปฏิทินทั้งปี</a><button class="btn ics" type="button">บันทึกลงปฏิทินของฉัน</button></div>
+  </div>
+  <div class="scene" id="sB">
+    <p class="eyebrow">จันทรคติ</p>
+    <h2 class="big">นับวันตาม<br>ดวงจันทร์</h2>
+    <p class="lead">เดือนหนึ่งมีวันพระสี่ครั้ง คือ ขึ้น 8 ค่ำ ขึ้น 15 ค่ำ แรม 8 ค่ำ และวันสิ้นเดือน</p>
+  </div>
+  <div class="scene" id="sC">
+    <p class="eyebrow">วันพระใหญ่</p>
+    <h2 class="big">คืนเพ็ญ<br>และคืนเดือนดับ</h2>
+    <p class="lead">ขึ้น 15 ค่ำ กับแรม 14 หรือ 15 ค่ำปลายเดือน ปีนี้มี <span data-n="big"></span> วัน</p>
+  </div>
+  <div class="scene" id="sD">
+    <p class="eyebrow">ฤดูเข้าพรรษา</p>
+    <h2 class="big">สามเดือนแห่งการตั้งใจ</h2>
+    <p class="lead">เข้าพรรษา 19 กรกฎาคม ถึงออกพรรษา 15 ตุลาคม 2570</p>
+  </div>
+  <div class="scene" id="sE">
+    <p class="eyebrow">ครบรอบปี</p>
+    <h2 class="big"><span data-n="all"></span> วันพระ<br>หนึ่งปีแห่งบุญ</h2>
+    <p class="lead">ตั้งแต่ 1 มกราคม ถึง 27 ธันวาคม 2570</p>
+  </div>
+  <div id="dashwrap">
+   <div id="dash">
+    <div class="next">
+      <div><small id="nxLabel">วันพระถัดไป</small><p class="date" id="nxDate"></p><small id="nxInfo"></small></div>
+      <a class="btn light" href="#calendar">ดูปฏิทินทั้งปี</a>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><small>วันพระทั้งปี</small><b data-n="all"></b></div>
+      <div class="kpi"><small>วันพระใหญ่</small><b data-n="big"></b></div>
+      <div class="kpi"><small>วันสำคัญ</small><b data-n="imp"></b></div>
+      <div class="kpi"><small>เหลืออีก (วัน)</small><b id="nxDiff"></b></div>
+    </div>
+    <ul class="imp" id="imp"></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<main>
+ <div class="wrap">
+  <section id="pansa" aria-labelledby="pansaTitle">
+    <p class="eyebrow">ฤดูเข้าพรรษา</p>
+    <h2 class="big" id="pansaTitle">19 กรกฎาคม ถึง 15 ตุลาคม</h2>
+    <p class="pansaLead" id="pansaNow" aria-live="polite"></p>
+    <ul class="imp pansaList">
+      <li><strong>วันเข้าพรรษา</strong><span>จันทร์ 19 กรกฎาคม · แรม 1 ค่ำ เดือน 8</span></li>
+      <li><strong>วันออกพรรษา</strong><span>ศุกร์ 15 ตุลาคม · ขึ้น 15 ค่ำ เดือน 11</span></li>
+      <li><strong id="pansaDays"></strong><span>นับรวมวันเข้าและวันออกพรรษา</span></li>
+    </ul>
+  </section>
+  <section id="calendar">
+    <p class="eyebrow">ปฏิทินเต็มปี</p>
+    <h2 class="big">วันพระ พ.ศ. 2570</h2>
+    <div class="filters" role="group" aria-label="กรองรายการ">
+      <button class="btn" data-f="all" aria-pressed="true">ทุกวันพระ</button>
+      <button class="btn" data-f="big" aria-pressed="false">วันพระใหญ่</button>
+      <button class="btn" data-f="imp" aria-pressed="false">วันสำคัญ</button>
+      <button class="btn" data-f="pansa" aria-pressed="false">ในพรรษา</button>
+      <button class="btn light ics" type="button">บันทึกลงปฏิทินของฉัน</button>
+    </div>
+    <noscript><p>กรุณาเปิด JavaScript เพื่อดูปฏิทิน</p></noscript>
+    <div class="monthbar"><p id="seeing" aria-live="polite"></p><div id="chips" role="group" aria-label="ไปยังเดือน"></div></div>
+    <div class="months" id="months"></div>
+  </section>
+  <footer id="sources">
+    <h2>แหล่งอ้างอิง</h2>
+    <p>ตรวจข้อมูลเมื่อ 26 ธันวาคม 2569</p>
+    <ul class="links">
+      <li><a href="https://myhora.com/calendar/buddhist-2570.aspx">myhora.com</a></li>
+      <li><a href="https://www.hora.in.th/wan-phra/2570">hora.in.th</a></li>
+      <li><a href="https://www.dmc.tv/article/5453">DMC</a></li>
+      <li><a href="https://monkatha.com/wan-phra-calendar-2570/">monkatha.com</a></li>
+      <li><a href="https://thethaiger.com/th/news/1647450/">The Thaiger</a></li>
+      <li><a href="https://blog.allonline.7eleven.co.th/amulet24/buddhist-holy-days-calendar-2570/">ALL ONLINE (ข้อมูลขัดกับแหล่งอื่น)</a></li>
+      <li><a href="https://salehere.co.th/articles/buddhist-holy-days-calendar">Sale Here (ข้อมูลขัดกับแหล่งอื่น)</a></li>
+      <li><a href="https://www.bot.or.th/content/dam/bot/fipcs/documents/FPG/2569/ThaiPDF/25690175.pdf">ประกาศ ธปท. ที่ 37/2569</a></li>
+    </ul>
+    <h2>หมายเหตุ</h2>
+    <ul>
+      <li>วันพระในหน้านี้ตรงกันใน myhora.com, hora.in.th, DMC, monkatha.com และ The Thaiger แต่ยืนยันไม่ได้ว่าแหล่งเหล่านี้ไม่ได้ใช้ต้นทางเดียวกัน</li>
+      <li>ALL ONLINE ระบุต่างออกไปหลายวันช่วงมีนาคมถึงตุลาคม ส่วน Sale Here ต่างในวันที่ 15, 22 มกราคม และ 14 เมษายน</li>
+      <li>เทียบกับประกาศธนาคารแห่งประเทศไทยแล้วเฉพาะมาฆบูชา วิสาขบูชา และอาสาฬหบูชา วันอื่นยังไม่ได้ยืนยันกับแหล่งราชการ</li>
+      <li>ไม่ได้รวมวันตักบาตรเทโว (16 ตุลาคม) ซึ่งเป็นวันประเพณี</li>
+    </ul>
+  </footer>
+ </div>
+</main>
+
+<script>
+// ข้อมูลจาก data.md (ห้ามคำนวณข้างขึ้นข้างแรมด้วยโค้ด)
+const DAYS = [
+{d:"2027-01-01",phase:"แรม",n:8,m:"1",name:"",wanPhra:true},
+{d:"2027-01-07",phase:"แรม",n:14,m:"1",name:"",wanPhra:true},
+{d:"2027-01-15",phase:"ขึ้น",n:8,m:"2",name:"",wanPhra:true},
+{d:"2027-01-22",phase:"ขึ้น",n:15,m:"2",name:"",wanPhra:true},
+{d:"2027-01-30",phase:"แรม",n:8,m:"2",name:"",wanPhra:true},
+{d:"2027-02-06",phase:"แรม",n:15,m:"2",name:"",wanPhra:true},
+{d:"2027-02-14",phase:"ขึ้น",n:8,m:"3",name:"",wanPhra:true},
+{d:"2027-02-21",phase:"ขึ้น",n:15,m:"3",name:"วันมาฆบูชา",wanPhra:true},
+{d:"2027-03-01",phase:"แรม",n:8,m:"3",name:"",wanPhra:true},
+{d:"2027-03-07",phase:"แรม",n:14,m:"3",name:"",wanPhra:true},
+{d:"2027-03-15",phase:"ขึ้น",n:8,m:"4",name:"",wanPhra:true},
+{d:"2027-03-22",phase:"ขึ้น",n:15,m:"4",name:"",wanPhra:true},
+{d:"2027-03-30",phase:"แรม",n:8,m:"4",name:"",wanPhra:true},
+{d:"2027-04-06",phase:"แรม",n:15,m:"4",name:"",wanPhra:true},
+{d:"2027-04-14",phase:"ขึ้น",n:8,m:"5",name:"",wanPhra:true},
+{d:"2027-04-21",phase:"ขึ้น",n:15,m:"5",name:"",wanPhra:true},
+{d:"2027-04-29",phase:"แรม",n:8,m:"5",name:"",wanPhra:true},
+{d:"2027-05-05",phase:"แรม",n:14,m:"5",name:"",wanPhra:true},
+{d:"2027-05-13",phase:"ขึ้น",n:8,m:"6",name:"",wanPhra:true},
+{d:"2027-05-20",phase:"ขึ้น",n:15,m:"6",name:"วันวิสาขบูชา",wanPhra:true},
+{d:"2027-05-28",phase:"แรม",n:8,m:"6",name:"วันอัฏฐมีบูชา",wanPhra:true},
+{d:"2027-06-04",phase:"แรม",n:15,m:"6",name:"",wanPhra:true},
+{d:"2027-06-12",phase:"ขึ้น",n:8,m:"7",name:"",wanPhra:true},
+{d:"2027-06-19",phase:"ขึ้น",n:15,m:"7",name:"",wanPhra:true},
+{d:"2027-06-27",phase:"แรม",n:8,m:"7",name:"",wanPhra:true},
+{d:"2027-07-03",phase:"แรม",n:14,m:"7",name:"",wanPhra:true},
+{d:"2027-07-11",phase:"ขึ้น",n:8,m:"8",name:"",wanPhra:true},
+{d:"2027-07-18",phase:"ขึ้น",n:15,m:"8",name:"วันอาสาฬหบูชา",wanPhra:true},
+{d:"2027-07-19",phase:"แรม",n:1,m:"8",name:"วันเข้าพรรษา",wanPhra:false},
+{d:"2027-07-26",phase:"แรม",n:8,m:"8",name:"",wanPhra:true},
+{d:"2027-08-02",phase:"แรม",n:15,m:"8",name:"",wanPhra:true},
+{d:"2027-08-10",phase:"ขึ้น",n:8,m:"9",name:"",wanPhra:true},
+{d:"2027-08-17",phase:"ขึ้น",n:15,m:"9",name:"",wanPhra:true},
+{d:"2027-08-25",phase:"แรม",n:8,m:"9",name:"",wanPhra:true},
+{d:"2027-08-31",phase:"แรม",n:14,m:"9",name:"",wanPhra:true},
+{d:"2027-09-08",phase:"ขึ้น",n:8,m:"10",name:"",wanPhra:true},
+{d:"2027-09-15",phase:"ขึ้น",n:15,m:"10",name:"",wanPhra:true},
+{d:"2027-09-23",phase:"แรม",n:8,m:"10",name:"",wanPhra:true},
+{d:"2027-09-30",phase:"แรม",n:15,m:"10",name:"",wanPhra:true},
+{d:"2027-10-08",phase:"ขึ้น",n:8,m:"11",name:"",wanPhra:true},
+{d:"2027-10-15",phase:"ขึ้น",n:15,m:"11",name:"วันออกพรรษา",wanPhra:true},
+{d:"2027-10-23",phase:"แรม",n:8,m:"11",name:"",wanPhra:true},
+{d:"2027-10-29",phase:"แรม",n:14,m:"11",name:"",wanPhra:true},
+{d:"2027-11-06",phase:"ขึ้น",n:8,m:"12",name:"",wanPhra:true},
+{d:"2027-11-13",phase:"ขึ้น",n:15,m:"12",name:"",wanPhra:true},
+{d:"2027-11-21",phase:"แรม",n:8,m:"12",name:"",wanPhra:true},
+{d:"2027-11-28",phase:"แรม",n:15,m:"12",name:"",wanPhra:true},
+{d:"2027-12-06",phase:"ขึ้น",n:8,m:"1",name:"",wanPhra:true},
+{d:"2027-12-13",phase:"ขึ้น",n:15,m:"1",name:"",wanPhra:true},
+{d:"2027-12-21",phase:"แรม",n:8,m:"1",name:"",wanPhra:true},
+{d:"2027-12-27",phase:"แรม",n:14,m:"1",name:"",wanPhra:true}
+];
+const MONTHS=["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+const WEEK=["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const utc=d=>Date.parse(d+"T00:00:00Z");
+const wd=d=>"วัน"+WEEK[new Date(utc(d)).getUTCDay()];
+const lunar=x=>`${x.phase} ${x.n} ค่ำ เดือน ${x.m}`;
+const thai=d=>{const[y,m,dd]=d.split("-").map(Number);return `${dd} ${MONTHS[m-1]} ${y+543}`};
+const isBig=x=>x.wanPhra&&((x.phase==="ขึ้น"&&x.n===15)||(x.phase==="แรม"&&x.n>=14));
+const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Bangkok",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+
+/* ---------- ข้อมูลบนหน้า ---------- */
+const counts={all:DAYS.filter(x=>x.wanPhra).length,big:DAYS.filter(isBig).length,imp:DAYS.filter(x=>x.name).length};
+$$("[data-n]").forEach(e=>e.textContent=counts[e.dataset.n]);
+$("#imp").innerHTML=DAYS.filter(x=>x.name).map(x=>`<li><strong>${x.name}</strong><span>${thai(x.d)}</span></li>`).join("");
+let filter="all";
+const SHORT=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+$("#chips").innerHTML=SHORT.map((t,i)=>`<button type="button" aria-label="${MONTHS[i]}">${t}</button>`).join("");
+$$("#chips button").forEach((c,i)=>c.onclick=()=>{
+  const el=$("#m"+(i+1)); if(!el)return;
+  el.classList.remove("wait");
+  glide(el.getBoundingClientRect().top+scrollY-$(".monthbar").offsetHeight-76);
+});
+/* เดือนที่กำลังดู = การ์ดแถวบนสุดใต้แถบเดือน */
+function spy(){
+  const cards=$$(".month"); if(!cards.length)return;
+  const bar=$(".monthbar").getBoundingClientRect(); $(".monthbar").classList.toggle("stuck",bar.top<=69);
+  const line=bar.bottom+40;
+  const first=cards.find(c=>c.getBoundingClientRect().bottom>line)||cards[cards.length-1];
+  const row=cards.filter(c=>c.offsetTop===first.offsetTop).map(c=>+c.id.slice(1)-1);
+  $("#seeing").textContent="กำลังดู: "+MONTHS[row[0]]+(row.length>1?" ถึง "+MONTHS[row[row.length-1]]:"")+" 2570";
+  $$("#chips button").forEach((c,i)=>row.includes(i)?c.setAttribute("aria-current","true"):c.removeAttribute("aria-current"));
+}
+addEventListener("scroll",spy,{passive:true});addEventListener("resize",spy);
+const PIN="2027-07-19", POUT="2027-10-15";
+const inPansa=x=>x.d>=PIN&&x.d<=POUT;
+const dayGap=(a,b)=>Math.round((utc(b)-utc(a))/864e5);
+const pansaLen=dayGap(PIN,POUT)+1, pansaWanPhra=DAYS.filter(x=>x.wanPhra&&inPansa(x)).length;
+$("#pansaDays").textContent=pansaLen+" วัน";
+function renderPansa(now){
+  $("#pansaNow").textContent=(now<PIN?`อีก ${dayGap(now,PIN)} วันจะเข้าพรรษา`:now<=POUT?`อยู่ในพรรษา วันที่ ${dayGap(PIN,now)+1} จาก ${pansaLen}`:"ออกพรรษาแล้ว")+` · มีวันพระในพรรษา ${pansaWanPhra} วัน`;
+}
+function render(){
+  const now=today(), next=DAYS.find(x=>x.wanPhra&&x.d>=now);
+  renderPansa(now);
+  if(next){
+    const diff=Math.round((utc(next.d)-utc(now))/864e5);
+    $("#nxLabel").textContent=diff?"วันพระถัดไป":"วันนี้วันพระ";
+    $("#nxDate").textContent=thai(next.d);
+    $("#nxInfo").textContent=`${wd(next.d)} · ${lunar(next)}${next.name?" · "+next.name:""}`;
+    $("#nxDiff").textContent=diff;
+  }else{$("#nxDate").textContent="สิ้นสุดปฏิทิน 2570";$("#nxDiff").textContent="0"}
+  $("#months").innerHTML=MONTHS.map((name,i)=>{
+    const rows=DAYS.filter(x=>+x.d.slice(5,7)===i+1&&(filter==="all"||(filter==="big"?isBig(x):filter==="pansa"?inPansa(x):x.name)));
+    if(!rows.length)return "";
+    return `<article class="month" id="m${i+1}"><h3>${name}${now.slice(0,7)===`2027-${String(i+1).padStart(2,"0")}`?'<span class="now">เดือนนี้</span>':""}</h3><ul>${rows.map(x=>{
+      const cls=[x.name&&"special",x.d<now&&"past",x===next&&"upcoming",inPansa(x)&&"pansa"].filter(Boolean).join(" ");
+      const fill=x.n>=14?(x.phase==="ขึ้น"?"var(--gold)":"transparent"):`linear-gradient(90deg,${x.phase==="ขึ้น"?"transparent 50%,var(--gold) 50%":"var(--gold) 50%,transparent 50%"})`;
+      return `<li class="${cls}"><span class="num">${+x.d.slice(8)}</span><div><p>${wd(x.d)}</p><p class="ph"><span class="phase" style="background:${fill}" aria-hidden="true"></span>${lunar(x)}</p>${x.name?`<span class="tag">${x.name}</span>`:""}${x.wanPhra?"":'<span class="ph">ไม่ใช่วันพระ</span>'}</div></li>`}).join("")}</ul></article>`;
+  }).join("");
+  $$("#chips button").forEach((c,i)=>c.disabled=!$("#m"+(i+1)));
+  spy();
+}
+const still=matchMedia("(prefers-reduced-motion: reduce)");
+$$("[data-f]").forEach(b=>b.onclick=()=>{
+  const go=()=>{filter=b.dataset.f;$$("[data-f]").forEach(o=>o.setAttribute("aria-pressed",o===b));render()};
+  document.startViewTransition&&!still.matches?document.startViewTransition(go):go();
+});
+
+/* คลิกเมนูแล้วเลื่อนแบบค่อยเร่งค่อยหยุด ผู้ใช้เลื่อนเองเมื่อไรก็หยุดทันที */
+let gliding=0;
+const stopGlide=()=>cancelAnimationFrame(gliding);
+["wheel","touchstart","keydown","pointerdown"].forEach(e=>addEventListener(e,stopGlide,{passive:true}));
+function glide(to){
+  stopGlide();
+  const from=scrollY, dist=Math.min(to,document.documentElement.scrollHeight-innerHeight)-from;
+  if(still.matches)return scrollTo(0,from+dist);
+  const ms=Math.min(1600,500+Math.abs(dist)*.28), t0=performance.now();
+  const step=now=>{const p=Math.max(0,Math.min(1,(now-t0)/ms)), e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+    scrollTo(0,from+dist*e); if(p<1)gliding=requestAnimationFrame(step)};
+  gliding=requestAnimationFrame(step);
+}
+$$('a[href^="#"]').forEach(a=>a.addEventListener("click",ev=>{
+  ev.preventDefault();
+  const el=a.hash&&$(a.hash);
+  glide(el?el.getBoundingClientRect().top+scrollY-72:0);
+  history.replaceState(null,"",a.hash||location.pathname);
+  if(el){el.tabIndex=-1;el.style.outline="none";el.focus({preventScroll:true})}
+}));
+render();document.addEventListener("visibilitychange",render);
+if("IntersectionObserver" in window&&!still.matches){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove("wait");io.unobserve(e.target)}}),{rootMargin:"0px 0px -40px"});
+  $$(".month").forEach(m=>{if(m.getBoundingClientRect().top>innerHeight){m.classList.add("wait");io.observe(m)}});
+}
+
+/* ไฟล์ .ics สร้างในเครื่องผู้ใช้ ไม่ส่งข้อมูลไปที่ใด */
+function makeICS(){
+  const ymd=t=>new Date(t).toISOString().slice(0,10).replace(/-/g,"");
+  const ev=DAYS.map(x=>["BEGIN:VEVENT",`UID:wanphra-${x.d}@local`,"DTSTAMP:20261226T000000Z",`DTSTART;VALUE=DATE:${ymd(utc(x.d))}`,`DTEND;VALUE=DATE:${ymd(utc(x.d)+864e5)}`,`SUMMARY:${x.name||"วันพระ"}`,`DESCRIPTION:${lunar(x)}`,"END:VEVENT"].join("\r\n"));
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//wanphra2570//TH","CALSCALE:GREGORIAN",...ev,"END:VCALENDAR",""].join("\r\n");
+}
+$$(".ics").forEach(b=>b.onclick=()=>{
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([makeICS()],{type:"text/calendar;charset=utf-8"}));
+  a.download="wanphra-2570.ics";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  b.dataset.label=b.dataset.label||b.textContent;b.textContent="กำลังดาวน์โหลดไฟล์ ✓";
+  clearTimeout(b.t);b.t=setTimeout(()=>b.textContent=b.dataset.label,2000);
+});
+
+/* ---------- เส้นแสง (WebGL2) ---------- */
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canvas=$("#gl"), gl=canvas.getContext("webgl2",{alpha:false,antialias:false,powerPreference:"high-performance"});
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const smooth=v=>{v=clamp(v);return v*v*(3-2*v)};
+function track(s,k){
+  if(s<=k[0][0])return k[0][1];
+  for(let i=1;i<k.length;i++)if(s<=k[i][0])return k[i-1][1]+(k[i][1]-k[i-1][1])*smooth((s-k[i-1][0])/(k[i][0]-k[i-1][0]));
+  return k[k.length-1][1];
+}
+
+const COMMON=`
+uniform float uTime,uMode,uAsp,uS,uGrow,uPort;
+float h(float n){return fract(sin(n*91.7)*43758.5453);}
+vec3 catmull(float t){
+  vec2 p[8]=vec2[](vec2(-1.3,-1.2),vec2(-.75,-.45),vec2(-.15,.35),vec2(.35,.7),vec2(.55,.15),vec2(.05,-.2),vec2(.45,-.5),vec2(1.4,-.05));
+  float f=clamp(t,0.,.9999)*5.;int i=int(f);float u=fract(f);
+  vec2 a=p[i],b=p[i+1],c=p[i+2],d=p[min(i+3,7)];
+  vec2 r=.5*(2.*b+(c-a)*u+(2.*a-5.*b+4.*c-d)*u*u+(3.*b-a-3.*c+d)*u*u*u);
+  return vec3(r.x*uAsp*.85,r.y,sin(t*6.)*.35);
+}
+/* ตำแหน่งของจุดที่ t บนเส้น ในแต่ละฉาก : y อยู่ในช่วง -1..1, x ในช่วง -uAsp..uAsp */
+vec3 shape(int m,float t,vec4 a,vec4 b){
+  float A=uAsp, flow=uTime*(.5+a.w*.7), ph=a.z*6.283;
+  float wave=sin(t*(2.+b.x*2.6)*3.+ph-flow*1.4)*(.018+.05*b.y)*smoothstep(0.,.35,t);
+  if(m==0){ /* พัดแสง */
+    float o=a.x*2.-1.; o=sign(o)*pow(abs(o),.7);
+    float len=A*(1.25+.85*b.z);
+    float bend=1.-exp(-t/.38);
+    return vec3(A*1.02-t*len, .06+o*1.05*bend*t*1.25+wave-.34*t*t*b.w+uPort*.28, (a.y-.5)*1.2*t);
+  }
+  if(m==1){ /* ม่านแสงจบเป็นกำแพงอนุภาค */
+    float wall=A*(-.04+(b.z-.5)*.07)+uPort*A*.1;
+    float o=a.x*2.-1.;
+    return vec3(mix(A*1.15,wall,t), -.22+o*1.25*pow(t,.65)+sin(t*3.1+o*2.+uTime*.35)*.17*t+wave*1.6+uPort*.45, (a.y-.5)*1.4*t);
+  }
+  if(m==2){ /* พู่กันแตกจากเส้นเดียว */
+    float o=a.x*2.-1.; float sp=smoothstep(.2,.95,t);
+    float x=A*1.12-t*A*(1.75+.3*b.z);
+    return vec3(x, .2+uPort*.22+o*(.85*sp)-sp*sp*sp*.5*b.w+wave*sp+o*.012, (a.y-.5)*sp);
+  }
+  if(m==3){ /* นาฬิกาทราย */
+    float k=floor(a.x*72.)/72.*6.283+uTime*.09;
+    float R=mix(.95,.6,uPort), tw=2.35+.2*sin(uTime*.3);
+    vec3 top=vec3(cos(k)*R,.92,sin(k)*R), bot=vec3(cos(k+tw)*R,-.42,sin(k+tw)*R);
+    vec3 p=mix(top,bot,t); p.y+=p.z*.13+uPort*.08; return p;
+  }
+  if(m==4){ /* ท่อแสง */
+    vec3 p=catmull(t); vec3 d=normalize(catmull(t+.01)-p+vec3(1e-5));
+    vec3 n=normalize(cross(d,vec3(0.,0.,1.))), q=cross(d,n);
+    float an=ph+t*7.-uTime*.5, r=.07*(.35+.65*sqrt(a.y));
+    return p+(n*cos(an)+q*sin(an))*r;
+  }
+  /* ม่านตา / ดวงจันทร์ */
+  float an=a.x*6.283+uTime*.05;
+  float k=smoothstep(14.8,16.8,uS);
+  float r=mix(mix(.05,.34,k), mix(.12,1.15,k)*(.8+.35*b.z), t);
+  return vec3(cos(an)*r, .34+sin(an)*r*.78, -cos(an)*.02);
+}
+vec3 pos(float t,vec4 a,vec4 b){
+  int m=int(floor(uMode)); float f=uMode-float(m);
+  float d=clamp(f*1.5-b.x*.5,0.,1.); d=d*d*(3.-2.*d);
+  vec3 p=shape(m,t,a,b);
+  return d>0.?mix(p,shape(min(m+1,5),t,a,b),d):p;
+}
+vec4 project(vec3 p){
+  float push=1.+.45*smoothstep(2.2,3.6,uS)*(1.-smoothstep(6.,7.2,uS))*.35
+            +1.3*smoothstep(13.6,15.,uS)*(1.-smoothstep(14.9,15.5,uS));
+  float w=1.-p.z*.22;
+  return vec4(p.x/uAsp*push/w, p.y*push/w, 0., 1.);
+}
+`;
+const VS_LINE=`#version 300 es
+precision highp float;
+layout(location=0) in vec4 a; layout(location=1) in vec4 b;
+uniform vec2 uRes; uniform float uDpr;
+out float vSide,vAlpha,vT;
+${COMMON}
+void main(){
+  float t=float(gl_VertexID/2)/96.; float side=float(gl_VertexID&1)*2.-1.;
+  float g=t*uGrow;
+  vec3 p=pos(g,a,b);
+  vec4 c=project(p), c0=project(pos(max(g-.008,0.),a,b)), c1=project(pos(g+.008,a,b));
+  vec2 dir=normalize((c1.xy-c0.xy)*uRes+vec2(1e-5,0.));
+  float blur=step(.965,b.w)*5.+abs(p.z)*1.2;
+  float wid=(1.25*(.55+.9*b.y)+blur)*uDpr;
+  c.xy+=vec2(-dir.y,dir.x)*side*wid*2./uRes;
+  gl_Position=c; vSide=side; vT=t;
+  vAlpha=(.2+.55*a.w*a.w)/(1.+blur*.9);
+}`;
+const FS_LINE=`#version 300 es
+precision highp float;
+in float vSide,vAlpha,vT; out vec4 o;
+uniform float uFade;
+void main(){
+  float x=vSide; float body=exp(-x*x*2.4), core=exp(-x*x*14.);
+  vec3 gold=vec3(.80,.509,.127), deep=vec3(.376,.155,.029), hi=vec3(.933,.791,.552);
+  vec3 col=mix(gold,deep,smoothstep(.45,1.,vT))*body+hi*core*.55;
+  o=vec4(col*vAlpha*uFade*(1.-smoothstep(.92,1.,vT))*smoothstep(0.,.03,vT),1.);
+}`;
+const VS_DOT=`#version 300 es
+precision highp float;
+layout(location=0) in vec4 a; layout(location=1) in vec4 b;
+uniform float uDpr,uDot,uBokeh;
+out float vA;
+${COMMON}
+void main(){
+  if(uBokeh>.5){
+    float x=fract(a.x-uTime*.006*(.4+a.w))*2.-1.;
+    gl_Position=vec4(x*1.1, (a.y*2.-1.)+sin(uTime*.3+a.z*6.)*.04,0.,1.);
+    gl_PointSize=(10.+a.z*a.z*110.)*uDpr; vA=.11;
+    return;
+  }
+  float t=b.y<.62?1.:.45+.55*b.x;
+  gl_Position=project(pos(t*uGrow,a,b));
+  float big=step(.93,a.w)*(b.y<.62?1.:0.);
+  gl_PointSize=min((3.+b.z*b.z*10.)*(1.+big*5.),96.)*uDpr*(1.-.35*uPort);
+  vA=uDot*(big>0.?.14:.5+b.w)*(.75+.25*sin(uTime*(1.+a.z*2.)+a.y*20.));
+}`;
+const FS_DOT=`#version 300 es
+precision highp float;
+in float vA; out vec4 o;
+void main(){
+  float d=length(gl_PointCoord-.5)*2.;
+  o=vec4(vec3(.93,.70,.36)*vA*smoothstep(1.,.25,d),1.);
+}`;
+const VS_Q=`#version 300 es
+out vec2 uv; void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=p;gl_Position=vec4(p*2.-1.,0,1);}`;
+const FS_BLUR=`#version 300 es
+precision highp float; in vec2 uv; out vec4 o; uniform sampler2D tex; uniform vec2 d;
+void main(){
+  float w[5]=float[](.227,.195,.122,.054,.016);
+  vec3 c=texture(tex,uv).rgb*w[0];
+  for(int i=1;i<5;i++)c+=(texture(tex,uv+d*float(i)).rgb+texture(tex,uv-d*float(i)).rgb)*w[i];
+  o=vec4(c,1);
+}`;
+const FS_COMP=`#version 300 es
+precision highp float; in vec2 uv; out vec4 o; uniform sampler2D s0,s1,s2;
+void main(){
+  vec3 c=texture(s0,uv).rgb+texture(s1,uv).rgb*.3+texture(s2,uv).rgb*.4;
+  c=1.-exp(-c*.95);
+  vec3 bg=vec3(14.,9.,4.)/255.;
+  o=vec4(bg+(1.-bg)*pow(c,vec3(1./2.2)),1);
+}`;
+
+let draw=null, dprCap=1.6;
+function initGL(){
+  const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s};
+  const prog=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));const u={};p.u=n=>n in u?u[n]:(u[n]=gl.getUniformLocation(p,n));return p};
+  const line=prog(VS_LINE,FS_LINE), dot=prog(VS_DOT,FS_DOT), blur=prog(VS_Q,FS_BLUR), comp=prog(VS_Q,FS_COMP);
+  const small=innerWidth<=820, N=small?420:720;
+  let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const data=new Float32Array(N*8).map(rnd);
+  const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+  for(let i=0;i<2;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,gl.FLOAT,false,32,i*16);gl.vertexAttribDivisor(i,1)}
+  const empty=gl.createVertexArray();
+  const float=!!gl.getExtension("EXT_color_buffer_float");
+  let W=0,H=0,dpr=1,fbo=[];
+  const target=(w,h)=>{
+    const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texImage2D(gl.TEXTURE_2D,0,float?gl.RGBA16F:gl.RGBA8,w,h,0,gl.RGBA,float?gl.HALF_FLOAT:gl.UNSIGNED_BYTE,null);
+    for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+    const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);
+    return{f,tex,w,h};
+  };
+  function resize(){
+    dpr=Math.min(devicePixelRatio||1,dprCap);
+    const w=Math.round(canvas.clientWidth*dpr),h=Math.round(canvas.clientHeight*dpr);
+    if(w===W&&h===H)return; W=canvas.width=w;H=canvas.height=h;
+    fbo.forEach(t=>{gl.deleteFramebuffer(t.f);gl.deleteTexture(t.tex)});
+    const q=[Math.max(1,w>>2),Math.max(1,h>>2)],e=[Math.max(1,w>>3),Math.max(1,h>>3)];
+    fbo=[target(w,h),target(...q),target(...q),target(...e),target(...e)];
+  }
+  const pass=(dst)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,dst?dst.f:null);gl.viewport(0,0,dst?dst.w:W,dst?dst.h:H)};
+  const blurPass=(src,dst,dx,dy)=>{pass(dst);gl.bindTexture(gl.TEXTURE_2D,src.tex);gl.uniform2f(blur.u("d"),dx,dy);gl.drawArrays(gl.TRIANGLES,0,3)};
+  draw=(st)=>{
+    resize();
+    const port=W<H||canvas.clientWidth<=820?1:0;
+    const common=p=>{gl.useProgram(p);gl.uniform1f(p.u("uTime"),st.time);gl.uniform1f(p.u("uMode"),st.mode);gl.uniform1f(p.u("uAsp"),W/H);gl.uniform1f(p.u("uS"),st.s);gl.uniform1f(p.u("uGrow"),st.grow);gl.uniform1f(p.u("uPort"),port);gl.uniform1f(p.u("uDpr"),dpr)};
+    pass(fbo[0]);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.bindVertexArray(vao);
+    common(line);gl.uniform2f(line.u("uRes"),W,H);gl.uniform1f(line.u("uFade"),st.fade);
+    gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,194,N);
+    common(dot);gl.uniform1f(dot.u("uBokeh"),0);gl.uniform1f(dot.u("uDot"),st.dot);
+    if(st.dot>.01)gl.drawArraysInstanced(gl.POINTS,0,1,Math.round(N*.55));
+    if(st.bokeh>.01){gl.uniform1f(dot.u("uBokeh"),1);gl.drawArraysInstanced(gl.POINTS,0,1,30)}
+    gl.disable(gl.BLEND);gl.bindVertexArray(empty);
+    gl.useProgram(blur);
+    const[a,q1,q2,e1,e2]=fbo;
+    blurPass(a,q2,1/q2.w,1/q2.h);blurPass(q2,q1,1.4/q1.w,0);blurPass(q1,q2,0,1.4/q2.h);
+    blurPass(q2,e2,1/e2.w,1/e2.h);blurPass(e2,e1,1.5/e1.w,0);blurPass(e1,e2,0,1.5/e2.h);
+    pass(null);gl.useProgram(comp);
+    [a,q2,e2].forEach((t,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t.tex);gl.uniform1i(comp.u("s"+i),i)});
+    gl.drawArrays(gl.TRIANGLES,0,3);gl.activeTexture(gl.TEXTURE0);
+  };
+}
+if(gl){try{initGL()}catch(e){console.error(e)}}
+canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();draw=null});
+canvas.addEventListener("webglcontextrestored",()=>initGL());
+
+/* ---------- วงรอบเดียว: เลื่อน → เรื่อง ---------- */
+const film=$("#film"), stage=$("#stage"), dash=$("#dash");
+const SCENES=[["#sA",-2,-1,2,2.7],["#sB",3,3.8,5.8,6.5],["#sC",7,7.8,9.5,10.2],["#sD",10.7,11.4,12.7,13.3],["#sE",13.5,13.9,14.6,15.1]].map(([q,...w])=>({el:$(q),w}));
+let s=null,vel=0,slow=0,last=performance.now();const start=last;
+function frame(now){
+  const dt=Math.min(64,now-last);last=now;
+  const span=film.offsetHeight-stage.offsetHeight;
+  const goal=clamp(-film.getBoundingClientRect().top/span)*18;
+  if(s===null||reduced){s=goal;vel=0}
+  else{const om=9, sec=dt/1000, x=s-goal, tmp=(vel+om*x)*sec, k=Math.exp(-om*sec);vel=(vel-om*tmp)*k;s=goal+(x+tmp)*k}
+  slow+=((dt>24?1:0)-slow)*.02;
+  if(slow>.6&&dprCap>1){dprCap=Math.max(1,dprCap-.3);slow=0}
+  const age=reduced?99:(now-start)/1000;
+  for(const{el,w:[a,b,c,d]}of SCENES){
+    const o=smooth((s-a)/(b-a))*(1-smooth((s-c)/(d-c)))*(el.id==="sA"?smooth((age-.15)/.9):1);
+    el.style.opacity=o;el.style.visibility=o>.01?"visible":"hidden";
+    el.style.translate=reduced?"none":`0 ${(1-smooth((s-a)/(b-a)))*40-smooth((s-c)/(d-c))*70}px`;
+  }
+  const d=smooth((s-15.6)/2);
+  dash.style.opacity=clamp(d*1.6);dash.style.visibility=d>.02?"visible":"hidden";
+  dash.style.transform=reduced?"none":`translateY(${(1-d)*55}vh) rotateX(${(1-d)*48}deg)`;
+  if(draw&&film.getBoundingClientRect().bottom>0){
+    draw({s,time:reduced?3:age,
+      mode:track(s,[[2,0],[3.6,1],[6,1],[7.4,2],[9.6,2],[11,3],[12.8,3],[13.8,4],[14.7,4],[15.6,5]]),
+      grow:reduced?1:1-Math.pow(1-clamp((age-.2)/1.9),3),
+      dot:track(s,[[0,.25],[2,.25],[3.6,1],[6,1],[7,0],[8.6,0],[9,.35],[10,0]]),
+      fade:track(s,[[0,1],[2.5,1],[3.6,.75],[10,.8],[11.2,.55],[13,.55],[14,.45],[15.6,.7],[17,.4],[18,.3]]),
+      bokeh:track(s,[[0,1],[2.5,1],[4,0]])});
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
